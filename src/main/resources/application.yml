@@ -1,0 +1,51 @@
+# Java类分析MCP服务器配置文件
+
+# 缓存配置
+cache:
+  enabled: true
+  directory: ~/.mcp-analyzer/cache
+  memory:
+    maxSize: 10000
+    expireAfterWrite: 2h
+  disk:
+    enabled: true
+
+# 反编译器配置
+decompiler:
+  engine: cfr  # 支持: cfr, procyon
+  options:
+    comments: true
+    showVersion: false
+    hideutf: false
+    innerclasses: true
+    recover: true
+    eclipse: true
+    override: true
+    showops: false
+
+# 索引器配置
+indexer:
+  excludeTestJars: true
+  excludeSourceJars: true
+  excludeJavadocJars: true
+  parallelScan: true
+  maxScanThreads: 4
+
+# 服务器配置
+server:
+  logLevel: INFO
+  maxRequestSize: 10MB
+  timeout: 30s
+
+# 日志配置
+logging:
+  level:
+    com.mcp.analyzer: INFO
+    root: WARN
+  pattern:
+    console: "%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n"
+    file: "%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{50} - %msg%n"
+  file:
+    name: ~/.mcp-analyzer/logs/java-class-analyzer.log
+    max-size: 10MB
+    max-history: 10
